@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>يامال العز | أبطالنا</title>
+<title>السعودية عز وفخر | أبطالنا</title>
 <meta name="theme-color" content="#04140c">
-<meta property="og:title" content="يامال العز">
+<meta property="og:title" content="السعودية عز وفخر">
 <meta property="og:description" content="التقدير أكثر من صورة.. شارك برسالة عز لأبطال الوطن">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -37,6 +37,29 @@ input:focus,textarea:focus{border-color:var(--green2)}
 .stat span{font-size:12.5px;color:var(--mute)}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:#0e2f23;border:1px solid var(--green2);color:#fff;padding:12px 26px;border-radius:14px;font-weight:700;z-index:99;transition:transform .35s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.on{transform:translateX(-50%) translateY(0)}
+/* anthem + motion */
+.anthemBtn{position:fixed;bottom:22px;left:22px;z-index:95;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--green),#157a3a);border-radius:999px;padding:11px 20px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(31,157,77,.45)}
+.anthemBtn .bars{display:flex;gap:3px;align-items:flex-end;height:14px}
+.anthemBtn .bars i{width:3px;height:5px;background:#fff;border-radius:2px}
+.anthemBtn.play .bars i{animation:eq .9s ease-in-out infinite}
+.anthemBtn .bars i:nth-child(2){animation-delay:.15s}
+.anthemBtn .bars i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:5px}50%{height:14px}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sparks i{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(63,208,106,.75);bottom:-10px;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}12%{opacity:.85}100%{transform:translateY(-85vh);opacity:0}}
+.send.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(31,157,77,.35)}50%{box-shadow:0 8px 38px rgba(63,208,106,.7)}}
+/* leaders */
+.flagImg{width:min(300px,70vw);border-radius:14px;border:2px solid rgba(255,255,255,.15);margin:6px auto 4px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.leadGrid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.leadCard{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.35);border-radius:20px;padding:18px 16px;width:200px}
+.leadCard img{width:150px;height:150px;object-fit:cover;object-position:center top;border-radius:50%;border:3px solid var(--gold);margin:0 auto}
+.leadCard h3{font-family:Tajawal;font-size:17px;margin-top:12px;color:var(--sand)}
+.leadCard p{font-size:13px;color:var(--mute)}
+.attrib{font-size:11px;color:var(--mute);margin-top:18px}
 /* nav */
 nav{position:sticky;top:0;z-index:40;background:rgba(4,20,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px;padding:10px 16px;overflow-x:auto}
 nav .brand{font-family:Tajawal;font-weight:900;font-size:18px;color:var(--gold);white-space:nowrap}
@@ -154,6 +177,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
   <a href="#watan">عز الوطن</a>
 </nav>
 <section id="hero">
+  <div class="sparks" id="sparks"></div>
   <div class="flagwrap">
     <svg class="soldier" viewBox="0 0 300 260" aria-label="جندي يؤدي التحية">
       <defs>
@@ -177,7 +201,8 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
     </svg>
   </div>
   <div class="verse">تحت بيرق أهل العوجا.. <em>تعيش أرض السعودية</em></div>
-  <h1 class="bigT h">يامال العز</h1>
+  <h1 class="bigT h">السعودية عز وفخر</h1>
+  <div class="verse" style="font-size:clamp(15px,4.2vw,20px);margin-top:10px;line-height:2.1">وطننا أمانة<br>وولاؤنا عهد<br>ووعينا مسؤولية</div>
   <p class="sub" style="font-size:16px">مبادرة وفاء لأبطال الوطن: سجّل اسمك في سجلّ العز، ادعُ للمرابطين، فاخر ببطلك، وأرسل رسالتك لجنودنا البواسل.</p>
   <div class="credit">إعداد وتنفيذ: <b>أ. أمل العتيبي</b></div>
   <div class="countRow">
@@ -185,8 +210,19 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
     <div class="stat"><b data-c="dua">0</b><span>دعوة</span></div>
     <div class="stat"><b data-c="msgs">0</b><span>رسالة عز</span></div>
   </div>
-  <button class="send" style="max-width:300px" onclick="document.getElementById('reg').scrollIntoView({behavior:'smooth'})">ادخل إلى المبادرة</button>
+  <button class="send pulse" style="max-width:300px" onclick="document.getElementById('reg').scrollIntoView({behavior:'smooth'})">ادخل إلى المبادرة</button>
   <svg class="arrD" viewBox="0 0 24 24"><path d="M12 4v14M5 12l7 7 7-7" stroke="#3fd06a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</section>
+<section id="leaders">
+  <span class="kicker">على خطى القادة</span>
+  <h2 class="ttl h">قيادتنا.. فخرنا</h2>
+  <img class="flagImg" src="images/flag.png" alt="علم المملكة العربية السعودية">
+  <div class="leadGrid">
+    <div class="leadCard"><img src="images/founder.png" alt="الملك عبدالعزيز بن عبدالرحمن آل سعود"><h3>الملك عبدالعزيز آل سعود</h3><p>مؤسس المملكة العربية السعودية</p></div>
+    <div class="leadCard"><img src="images/salman.jpg" alt="خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود"><h3>الملك سلمان بن عبدالعزيز</h3><p>خادم الحرمين الشريفين</p></div>
+    <div class="leadCard"><img src="images/mbs.jpg" alt="الأمير محمد بن سلمان بن عبدالعزيز آل سعود"><h3>الأمير محمد بن سلمان</h3><p>ولي العهد رئيس مجلس الوزراء</p></div>
+  </div>
+  <p class="attrib">الصور من ويكيميديا كومنز: صورة الأمير محمد بن سلمان مرخّصة CC BY-SA 4.0، والباقي في الملك العام.</p>
 </section>
 <section id="reg">
   <span class="kicker">سجلّ العز</span>
@@ -333,6 +369,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
   </div>
 </div>
 
+<button id="anthemBtn" class="anthemBtn" aria-label="تشغيل النشيد الوطني"><span class="bars"><i></i><i></i><i></i></span><em>النشيد الوطني</em></button>
 <canvas id="flyCv"></canvas>
 <div class="toast" id="toast"></div>
 <script>
@@ -396,6 +433,33 @@ function burst(){
       if(p.l>0){x.globalAlpha=p.l;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=p.c;x.fill()}});
     if(t<110)requestAnimationFrame(f);else cv.style.display='none'})();
 }
+
+/* ===== النشيد الوطني ===== */
+const anthem=new Audio('images/anthem.mp3');
+const aBtn=$('#anthemBtn');
+aBtn.onclick=()=>{
+  if(anthem.paused){anthem.play().then(()=>aBtn.classList.add('play')).catch(()=>toast('المتصفح منع التشغيل.. جرّبي مرة ثانية'))}
+  else{anthem.pause();aBtn.classList.remove('play')}
+};
+anthem.onended=()=>aBtn.classList.remove('play');
+/* ===== شرارات الواجهة ===== */
+(function(){
+  const w=$('#sparks');if(!w)return;
+  for(let i=0;i<18;i++){
+    const p=document.createElement('i');
+    p.style.left=(Math.random()*96)+'%';
+    p.style.animationDuration=(7+Math.random()*9)+'s';
+    p.style.animationDelay=(-Math.random()*14)+'s';
+    p.style.width=p.style.height=(2+Math.random()*4)+'px';
+    w.appendChild(p);
+  }
+})();
+/* ===== ظهور الأقسام عند التمرير ===== */
+(function(){
+  $$('section').forEach(sc=>{if(sc.id!=='hero')sc.classList.add('rv')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+})();
 </script>
 <script>
 /* ===== الدعاء ===== */
