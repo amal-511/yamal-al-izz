@@ -54,9 +54,11 @@ input:focus,textarea:focus{border-color:var(--green2)}
 @keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(31,157,77,.35)}50%{box-shadow:0 8px 38px rgba(63,208,106,.7)}}
 /* leaders */
 .flagImg{width:min(300px,70vw);border-radius:14px;border:2px solid rgba(255,255,255,.15);margin:6px auto 4px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.flagWave{width:min(88vw,460px);margin:4px auto 2px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+.flagWave canvas{width:100%;height:auto;display:block}
 .leadGrid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.leadCard{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.35);border-radius:20px;padding:18px 16px;width:200px}
-.leadCard img{width:150px;height:150px;object-fit:cover;object-position:center top;border-radius:50%;border:3px solid var(--gold);margin:0 auto}
+.leadCard{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.35);border-radius:20px;padding:20px 16px;width:230px}
+.leadCard img{width:180px;height:240px;object-fit:cover;object-position:center 15%;border-radius:16px;border:3px solid var(--gold);margin:0 auto;box-shadow:0 12px 28px rgba(0,0,0,.45);filter:contrast(1.04) saturate(1.03)}
 .leadCard h3{font-family:Tajawal;font-size:17px;margin-top:12px;color:var(--sand)}
 .leadCard p{font-size:13px;color:var(--mute)}
 .attrib{font-size:11px;color:var(--mute);margin-top:18px}
@@ -216,9 +218,10 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 <section id="leaders">
   <span class="kicker">على خطى القادة</span>
   <h2 class="ttl h">قيادتنا.. فخرنا</h2>
-  <img class="flagImg" src="images/flag.png" alt="علم المملكة العربية السعودية">
+  <div class="flagWave" role="img" aria-label="علم المملكة العربية السعودية يرفرف"><canvas id="flagCv" width="960" height="620"></canvas></div>
+  <noscript><img class="flagImg" src="images/flag.png" alt="علم المملكة العربية السعودية"></noscript>
   <div class="leadGrid">
-    <div class="leadCard"><img src="images/founder.png" alt="الملك عبدالعزيز بن عبدالرحمن آل سعود"><h3>الملك عبدالعزيز آل سعود</h3><p>مؤسس المملكة العربية السعودية</p></div>
+    <div class="leadCard"><img src="images/founder.jpg" alt="الملك عبدالعزيز بن عبدالرحمن آل سعود"><h3>الملك عبدالعزيز آل سعود</h3><p>مؤسس المملكة العربية السعودية</p></div>
     <div class="leadCard"><img src="images/salman.jpg" alt="خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود"><h3>الملك سلمان بن عبدالعزيز</h3><p>خادم الحرمين الشريفين</p></div>
     <div class="leadCard"><img src="images/mbs.jpg" alt="الأمير محمد بن سلمان بن عبدالعزيز آل سعود"><h3>الأمير محمد بن سلمان</h3><p>ولي العهد رئيس مجلس الوزراء</p></div>
   </div>
@@ -374,7 +377,8 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const LS='yamal_amal_v1';
+const LS='fakhr_amal_v1',LS_OLD='yamal_amal_v1';
+(function(){try{const o=localStorage.getItem(LS_OLD);if(o&&!localStorage.getItem(LS)){localStorage.setItem(LS,o);}localStorage.removeItem(LS_OLD);}catch(e){}})();
 let D;try{D=JSON.parse(localStorage.getItem(LS))||{}}catch(e){D={}}
 D.reg=D.reg||[];D.dua=D.dua||0;D.msgs=D.msgs||[];D.fam=D.fam||[];D.thx=D.thx||0;D.duaList=D.duaList||{};
 function save(){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}}
@@ -649,6 +653,55 @@ $$('.dlGrid button').forEach(b=>b.onclick=async()=>{
 });
 /* تشغيل */
 refresh();drawDots();wallRender();duaR();famRender();wallM();
+</script>
+<script>
+/* العلم يرفرف */
+(function(){
+  var cv=document.getElementById('flagCv'); if(!cv) return;
+  var ctx=cv.getContext('2d');
+  var img=new Image(); img.src='images/flag.png';
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  img.onload=function(){
+    var W=cv.width,H=cv.height;
+    var poleX=W-52,poleTop=26;
+    var fw=760,fh=Math.round(fw*img.height/img.width);
+    var x0=poleX-fw-18,top=64;
+    var amp=16,waves=2.2,speed=0.0042,strip=8;
+    var running=true,raf=null;
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      var g=ctx.createLinearGradient(poleX-9,0,poleX+9,0);
+      g.addColorStop(0,'#7a5f27');g.addColorStop(.5,'#e6c96e');g.addColorStop(1,'#7a5f27');
+      ctx.fillStyle=g;ctx.fillRect(poleX-7,poleTop,14,H-poleTop-14);
+      ctx.beginPath();ctx.arc(poleX,poleTop-6,14,0,Math.PI*2);ctx.fillStyle='#e6c96e';ctx.fill();
+      for(var x=0;x<fw;x+=strip){
+        var free=1-(x+strip/2)/fw;
+        var ph=(x/fw)*waves*Math.PI*2-(t||0)*speed;
+        var y=Math.sin(ph)*amp*free;
+        var sh=Math.cos(ph)*0.16*free;
+        var sx=Math.round(img.width*(x/fw));
+        var sw=Math.ceil(img.width*(strip/fw))+1;
+        ctx.drawImage(img,sx,0,sw,img.height,x0+x,top+y,strip,fh);
+        if(sh>0.005){ctx.fillStyle='rgba(0,0,0,'+sh.toFixed(3)+')';ctx.fillRect(x0+x,top+y,strip,fh);}
+        else if(sh<-0.005){ctx.fillStyle='rgba(255,255,255,'+(-sh).toFixed(3)+')';ctx.fillRect(x0+x,top+y,strip,fh);}
+      }
+    }
+    function loop(t){ draw(t); if(running) raf=requestAnimationFrame(loop); }
+    if(reduced){ draw(0); return; }
+    raf=requestAnimationFrame(loop);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){
+        var vis=e[0].isIntersecting;
+        if(vis&&!running){running=true;raf=requestAnimationFrame(loop);}
+        else if(!vis&&running){running=false;if(raf)cancelAnimationFrame(raf);}
+      },{threshold:0.05}).observe(cv);
+    }
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden&&running){running=false;if(raf)cancelAnimationFrame(raf);}
+      else if(!document.hidden&&!running){running=true;raf=requestAnimationFrame(loop);}
+    });
+  };
+})();
 </script>
 </body>
 </html>
