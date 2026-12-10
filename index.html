@@ -56,12 +56,12 @@ input:focus,textarea:focus{border-color:var(--green2)}
 .flagImg{width:min(300px,70vw);border-radius:14px;border:2px solid rgba(255,255,255,.15);margin:6px auto 4px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .flagWave{width:min(88vw,460px);margin:4px auto 2px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
 .flagWave canvas{width:100%;height:auto;display:block}
-.leadGrid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.leadCard{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.35);border-radius:20px;padding:20px 16px;width:230px}
-.leadCard img{width:180px;height:240px;object-fit:cover;object-position:center 15%;border-radius:16px;border:3px solid var(--gold);margin:0 auto;box-shadow:0 12px 28px rgba(0,0,0,.45);filter:contrast(1.04) saturate(1.03)}
-.leadCard h3{font-family:Tajawal;font-size:17px;margin-top:12px;color:var(--sand)}
-.leadCard p{font-size:13px;color:var(--mute)}
-.attrib{font-size:11px;color:var(--mute);margin-top:18px}
+.flagLeaders{position:relative;width:min(92vw,520px);margin:14px auto 0}
+.flagLeaders .flagBack{position:absolute;inset:-6% -4%;width:108%;height:112%;margin:0;opacity:.5;filter:saturate(1.1);pointer-events:none}
+.flagLeaders .flagBack canvas{width:100%;height:100%}
+.flagLeaders .leadersArt{position:relative;z-index:2;margin:0 auto}
+.leadersArt{width:min(86vw,340px);border-radius:20px;border:3px solid var(--gold);margin:20px auto 10px;box-shadow:0 14px 34px rgba(0,0,0,.45);display:block}
+.leadersCap{font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.9}
 /* nav */
 nav{position:sticky;top:0;z-index:40;background:rgba(4,20,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px;padding:10px 16px;overflow-x:auto}
 nav .brand{font-family:Tajawal;font-weight:900;font-size:18px;color:var(--gold);white-space:nowrap}
@@ -218,14 +218,12 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 <section id="leaders">
   <span class="kicker">على خطى القادة</span>
   <h2 class="ttl h">قيادتنا.. فخرنا</h2>
-  <div class="flagWave" role="img" aria-label="علم المملكة العربية السعودية يرفرف"><canvas id="flagCv" width="960" height="620"></canvas></div>
-  <noscript><img class="flagImg" src="images/flag.png" alt="علم المملكة العربية السعودية"></noscript>
-  <div class="leadGrid">
-    <div class="leadCard"><img src="images/founder.jpg" alt="الملك عبدالعزيز بن عبدالرحمن آل سعود"><h3>الملك عبدالعزيز آل سعود</h3><p>مؤسس المملكة العربية السعودية</p></div>
-    <div class="leadCard"><img src="images/salman.jpg" alt="خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود"><h3>الملك سلمان بن عبدالعزيز</h3><p>خادم الحرمين الشريفين</p></div>
-    <div class="leadCard"><img src="images/mbs.jpg" alt="الأمير محمد بن سلمان بن عبدالعزيز آل سعود"><h3>الأمير محمد بن سلمان</h3><p>ولي العهد رئيس مجلس الوزراء</p></div>
+  <div class="flagLeaders">
+    <div class="flagWave flagBack" aria-hidden="true"><canvas id="flagCv" width="960" height="620"></canvas></div>
+    <img class="leadersArt" src="images/leaders.jpg" alt="الملك عبدالعزيز والملك سلمان والأمير محمد بن سلمان وخلفهم علم المملكة">
   </div>
-  <p class="attrib">الصور من ويكيميديا كومنز: صورة الأمير محمد بن سلمان مرخّصة CC BY-SA 4.0، والباقي في الملك العام.</p>
+  <noscript><img class="flagImg" src="images/flag.png" alt="علم المملكة العربية السعودية"></noscript>
+  <p class="leadersCap">الملك عبدالعزيز آل سعود، مؤسس المملكة<br>الملك سلمان بن عبدالعزيز، خادم الحرمين الشريفين<br>الأمير محمد بن سلمان، ولي العهد رئيس مجلس الوزراء</p>
 </section>
 <section id="reg">
   <span class="kicker">سجلّ العز</span>
