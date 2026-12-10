@@ -169,7 +169,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 </head>
 <body>
 <nav>
-  <span class="brand">يامال العز</span>
+  <span class="brand">السعودية عز وفخر</span>
   <a href="#reg">سجلّ العز</a>
   <a href="#dua">دعوة للمرابطين</a>
   <a href="#fam">أبطال من بيننا</a>
@@ -285,7 +285,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 <section id="msg">
   <span class="kicker">رسالة عز</span>
   <h2 class="ttl h">التقدير أكثر من صورة</h2>
-  <p class="sub">اكتب رسالتك لأبطال الوطن واحصل على بطاقة عز باسمك تحفظها أو تشاركها</p>
+  <p class="sub">اكتب رسالتك لأبطال الوطن واحصل على بطاقة فخر باسمك تحفظها أو تشاركها</p>
   <div class="chips" id="who"><button class="on">مواطنة</button><button>مواطن</button><button>مقيمة</button><button>مقيم</button></div>
   <input id="nm" maxlength="40" placeholder="الاسم (يظهر على البطاقة)">
   <div class="tglRow"><span>أهديها لبطل من عائلتي</span><button class="tgl" id="heroTg" aria-label="إهداء"></button></div>
@@ -305,7 +305,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 </section>
 <section id="watan">
   <span class="kicker">عز الوطن</span>
-  <h2 class="ttl h">يامال العز.. أبطالنا</h2>
+  <h2 class="ttl h">السعودية عز وفخر.. أبطالنا</h2>
   <div class="wTiles">
     <button class="wT" data-o="oMap"><span class="pv"><svg viewBox="0 0 24 24" fill="none" stroke="#3fd06a" stroke-width="1.7"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><b>تلاحم وطن</b><span>خارطة المملكة تنوّر بأهلها</span></span><i>&#8592;</i></button>
     <button class="wT" data-o="oVal"><span class="pv"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b45b" stroke-width="1.7"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-2.9-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><span><b>قيم العز</b><span>الكرامة، البسالة، الشهامة، الأصالة</span></span><i>&#8592;</i></button>
@@ -314,7 +314,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 </section>
 
 <footer>
-  <div class="htag">#يامال_العز</div>
+  <div class="htag">#السعودية_عز_وفخر</div>
   <p style="margin-top:8px">صفحة أهلية غير رسمية، تعبيراً عن الفخر والاعتزاز بأبطال الوطن.</p>
 </footer>
 
@@ -322,7 +322,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
   <div class="mBox">
     <h3 class="h">وصلت رسالتك.. نعتز ونفخر</h3>
     <p class="sub" style="font-size:13.5px">أضاء اسمك نقطة في خارطة العز، وهذه بطاقتك</p>
-    <img id="cardImg" alt="بطاقة العز">
+    <img id="cardImg" alt="بطاقة فخر">
     <div class="mBtns">
       <button class="b1" id="save">حفظ البطاقة</button>
       <button class="b2" id="share">مشاركة</button>
@@ -514,7 +514,7 @@ $('#famBack').onclick=()=>{$('#famF').classList.remove('hide');$('#thxBox').clas
 $('#thxSend').onclick=()=>{D.thx++;save();refresh();toast('وصل شكرك.. جزاك الله خير')};
 </script>
 <script>
-/* ===== بطاقة العز ===== */
+/* ===== بطاقة الفخر ===== */
 function drawEmblem(x,cx,cy,s,col){ // نخلة وسيفان - رسم مبسّط
   x.save();x.translate(cx,cy);x.scale(s,s);x.strokeStyle=col;x.fillStyle=col;x.lineCap='round';
   x.lineWidth=3.4;
@@ -557,7 +557,7 @@ function baseCard(c,W,H,title){
 async function makeCard(m){
   await document.fonts.ready;
   const W=1080,H=1350,c=document.createElement('canvas');
-  const x=baseCard(c,W,H,'يامال العز');
+  const x=baseCard(c,W,H,'السعودية عز وفخر');
   x.fillStyle='rgba(255,255,255,.85)';x.font='500 34px "IBM Plex Sans Arabic", sans-serif';
   x.fillText(m.to?('إلى بطلي: '+m.to):'رسالة عز لأبطال الوطن',W/2,370);
   x.fillStyle='#fff';x.font='700 46px "IBM Plex Sans Arabic", sans-serif';
@@ -566,7 +566,7 @@ async function makeCard(m){
   x.fillStyle='rgba(255,255,255,.78)';x.font='500 36px "IBM Plex Sans Arabic", sans-serif';
   x.fillText('— '+m.name+(m.type?'  |  '+m.type:''),W/2,H-210);
   x.fillStyle='#3fd06a';x.font='800 40px Tajawal, sans-serif';
-  x.fillText('#يامال_العز',W/2,H-120);
+  x.fillText('#السعودية_عز_وفخر',W/2,H-120);
   return c.toDataURL('image/png');
 }
 let cardURL=null;
@@ -593,7 +593,7 @@ $('#save').onclick=()=>{const a=document.createElement('a');a.href=cardURL;a.dow
 $('#share').onclick=async()=>{
   try{const b=await (await fetch(cardURL)).blob();
     const f=new File([b],'رسالة-عز.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:'#يامال_العز'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:'#السعودية_عز_وفخر'});
     else $('#save').click();
   }catch(e2){$('#save').click()}
 };
@@ -635,7 +635,7 @@ $$('.dlGrid button').forEach(b=>b.onclick=async()=>{
   await document.fonts.ready;
   const me=D.reg.length?D.reg[D.reg.length-1].n:'';
   const dims={post:[1080,1080],phone:[1080,1920],wide:[1920,1080]}[b.dataset.d];
-  const c=document.createElement('canvas'),x=baseCard(c,dims[0],dims[1],'يامال العز');
+  const c=document.createElement('canvas'),x=baseCard(c,dims[0],dims[1],'السعودية عز وفخر');
   const W=dims[0],H=dims[1];
   x.fillStyle='#fff';x.font=`700 ${Math.round(W*.045)}px "IBM Plex Sans Arabic", sans-serif`;
   x.fillText('أبطالنا.. عزّنا وفخرنا',W/2,H*.42);
@@ -644,8 +644,8 @@ $$('.dlGrid button').forEach(b=>b.onclick=async()=>{
   if(me){x.fillStyle='#d9b45b';x.font=`700 ${Math.round(W*.034)}px "IBM Plex Sans Arabic", sans-serif`;
     x.fillText(me+' في سجلّ العز',W/2,H*.62)}
   x.fillStyle='#3fd06a';x.font=`800 ${Math.round(W*.032)}px Tajawal, sans-serif`;
-  x.fillText('#يامال_العز',W/2,H-90);
-  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='يامال-العز.png';a.click();
+  x.fillText('#السعودية_عز_وفخر',W/2,H-90);
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='السعودية-عز-وفخر.png';a.click();
 });
 /* تشغيل */
 refresh();drawDots();wallRender();duaR();famRender();wallM();
