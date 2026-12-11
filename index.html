@@ -44,7 +44,7 @@ html:has(.entryGate[open]){overflow:hidden}
 .entryGate::backdrop{background:#020403}
 .entryGate.is-leaving{animation:entryLeave .52s cubic-bezier(.48,0,.72,1) both;pointer-events:none}
 .entryGate.is-leaving::backdrop{background:transparent}
-.entryPanel{width:min(100%,640px);text-align:center;position:relative;isolation:isolate;padding:18px 0 24px}
+.entryPanel{width:min(100%,640px);text-align:center;position:relative;isolation:isolate;padding:18px 0 clamp(24px,10svh,86px)}
 .entryPanel::before{content:'';position:absolute;inset:-22% -4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(33,175,83,.21) 0%,rgba(15,100,51,.12) 35%,transparent 68%)}
 .entryGate[open] .entryPanel{animation:entryArrive .55s ease-out both}
 .entryMark{display:block;width:clamp(60px,16vw,82px);height:auto;margin:0 auto 22px;color:#82f6a5;filter:drop-shadow(0 0 12px #45e47795)}
@@ -58,7 +58,7 @@ html:has(.entryGate[open]){overflow:hidden}
 .entryBtn svg{flex:none;width:17px;height:17px}
 @keyframes entryArrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes entryLeave{from{opacity:1}to{opacity:0}}
-@media(max-height:420px){.entryMark{width:48px;margin-bottom:12px}.entryTitle{font-size:clamp(36px,8vw,62px)}.entryBtn{margin-top:20px}}
+@media(max-height:420px){.entryPanel{padding-bottom:24px}.entryMark{width:48px;margin-bottom:12px}.entryTitle{font-size:clamp(36px,8vw,62px)}.entryBtn{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.entryGate[open] .entryPanel,.entryGate.is-leaving{animation:none}.entryBtn{transition:none}}
 /* anthem + motion */
 .anthemBtn{position:fixed;bottom:22px;left:22px;z-index:95;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--green),#157a3a);border-radius:999px;padding:11px 20px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(31,157,77,.45)}
@@ -94,12 +94,12 @@ nav a:hover{color:#fff}
 .flagwrap{position:relative;width:min(78vw,340px);margin:0 auto 8px}
 .soldier{width:100%;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
 .verse{font-family:Tajawal;font-weight:800;font-size:clamp(18px,5vw,26px);color:var(--sand);margin-top:14px}
-.verse em{color:var(--green2);font-style:normal}
 .bigT{font-size:clamp(44px,13vw,84px);line-height:1.15;background:linear-gradient(180deg,#fff,var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .credit{margin-top:16px;color:var(--mute);font-size:14.5px}
 .credit b{color:var(--gold)}
 .arrD{width:34px;height:34px;margin:18px auto 0;animation:bnc 1.6s infinite}
 @keyframes bnc{50%{transform:translateY(8px)}}
+@media(max-width:600px){#hero{min-height:auto;padding-top:20px;padding-bottom:46px}#hero .flagwrap{width:min(68vw,290px);margin-bottom:4px}}
 </style>
 <style>
 /* registry */
@@ -265,7 +265,6 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
       </g>
     </svg>
   </div>
-  <div class="verse">تحت بيرق أهل العوجا.. <em>تعيش أرض السعودية</em></div>
   <h1 class="bigT h">السعودية عز وفخر</h1>
   <div class="verse" style="font-size:clamp(15px,4.2vw,20px);margin-top:10px;line-height:2.1">وطننا أمانة<br>وولاؤنا عهد<br>ووعينا مسؤولية</div>
   <p class="sub" style="font-size:16px">مبادرة وفاء لأبطال الوطن: سجّل اسمك في سجلّ العز، ادعُ للمرابطين، فاخر ببطلك، وأرسل رسالتك لجنودنا البواسل.</p>
