@@ -78,7 +78,7 @@ html:has(.entryGate[open]){overflow:hidden}
 /* leaders */
 .flagImg{width:min(300px,70vw);border-radius:14px;border:2px solid rgba(255,255,255,.15);margin:6px auto 4px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 
-.leadersArt{width:min(92vw,430px);border-radius:22px;border:3px solid var(--gold);margin:20px auto 10px;box-shadow:0 14px 34px rgba(0,0,0,.45);display:block}
+.leadersArt{width:min(92vw,430px);border:0;margin:20px auto 10px;display:block}
 .leadersCap{font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.9}
 /* nav */
 nav{position:sticky;top:0;z-index:40;background:rgba(4,20,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:14px;padding:10px 16px;overflow-x:auto}
@@ -280,7 +280,7 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 <section id="leaders">
   <span class="kicker">على خطى القادة</span>
   <h2 class="ttl h">قيادتنا.. فخرنا</h2>
-  <img class="leadersArt" src="images/leaders.jpg" alt="الملك عبدالعزيز والملك سلمان والأمير محمد بن سلمان وجنودنا البواسل تحت علم المملكة">
+  <img class="leadersArt" src="images/leaders-right.svg" alt="الملك عبدالعزيز والملك سلمان والأمير محمد بن سلمان وجنودنا البواسل تحت علم المملكة">
   <p class="leadersCap">الملك عبدالعزيز آل سعود، مؤسس المملكة<br>الملك سلمان بن عبدالعزيز، خادم الحرمين الشريفين<br>الأمير محمد بن سلمان، ولي العهد رئيس مجلس الوزراء</p>
 </section>
 <section id="reg">
@@ -719,4 +719,4 @@ $$('.dlGrid button').forEach(b=>b.onclick=async()=>{
 refresh();drawDots();wallRender();duaR();famRender();wallM();
 </script>
 </body>
-</html>
+  </html>
