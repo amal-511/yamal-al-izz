@@ -37,6 +37,29 @@ input:focus,textarea:focus{border-color:var(--green2)}
 .stat span{font-size:12.5px;color:var(--mute)}
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:#0e2f23;border:1px solid var(--green2);color:#fff;padding:12px 26px;border-radius:14px;font-weight:700;z-index:99;transition:transform .35s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.on{transform:translateX(-50%) translateY(0)}
+/* entry splash */
+html:has(.entryGate[open]){overflow:hidden}
+.entryGate{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:24px;color:#edfff0;background:#020403}
+.entryGate[open]{display:grid;place-items:center}
+.entryGate::backdrop{background:#020403}
+.entryGate.is-leaving{animation:entryLeave .52s cubic-bezier(.48,0,.72,1) both;pointer-events:none}
+.entryGate.is-leaving::backdrop{background:transparent}
+.entryPanel{width:min(100%,640px);text-align:center;position:relative;isolation:isolate;padding:18px 0 24px}
+.entryPanel::before{content:'';position:absolute;inset:-22% -4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(33,175,83,.21) 0%,rgba(15,100,51,.12) 35%,transparent 68%)}
+.entryGate[open] .entryPanel{animation:entryArrive .55s ease-out both}
+.entryMark{display:block;width:clamp(60px,16vw,82px);height:auto;margin:0 auto 22px;color:#82f6a5;filter:drop-shadow(0 0 12px #45e47795)}
+.entryTitle{font-size:clamp(46px,12.4vw,94px);line-height:1.04;color:#f4fff5;text-shadow:0 0 .34em #41ed7973,0 0 .8em #21ac55a6}
+.entryTitle span{display:block;white-space:nowrap}
+.entryTitle span+span{margin-top:5px;font-size:.79em;color:#a4ffc1}
+.entryBtn{display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:50px;margin-top:36px;padding:10px 28px;border:1px solid #71e494;border-radius:100px;background:#082214;color:#defee6;font-weight:700;font-size:17px;box-shadow:0 0 30px #41df7133;transition:background .2s,box-shadow .2s}
+.entryBtn:hover{background:#104728;box-shadow:0 0 33px #41df7166}
+.entryBtn:focus-visible{outline:2px solid #effff0;outline-offset:5px}
+#hero h1[tabindex="-1"]:focus{outline:none}
+.entryBtn svg{flex:none;width:17px;height:17px}
+@keyframes entryArrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes entryLeave{from{opacity:1}to{opacity:0}}
+@media(max-height:420px){.entryMark{width:48px;margin-bottom:12px}.entryTitle{font-size:clamp(36px,8vw,62px)}.entryBtn{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.entryGate[open] .entryPanel,.entryGate.is-leaving{animation:none}.entryBtn{transition:none}}
 /* anthem + motion */
 .anthemBtn{position:fixed;bottom:22px;left:22px;z-index:95;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--green),#157a3a);border-radius:999px;padding:11px 20px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(31,157,77,.45)}
 .anthemBtn .bars{display:flex;gap:3px;align-items:flex-end;height:14px}
@@ -169,6 +192,47 @@ footer .htag{color:var(--green2);font-weight:800;font-family:Tajawal;font-size:1
 </style>
 </head>
 <body>
+<dialog id="entryGate" class="entryGate" aria-labelledby="entryTitle">
+  <div class="entryPanel">
+    <svg class="entryMark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <path d="M40 6 50 17 64 16 63 30 74 40 63 50 64 64 50 63 40 74 30 63 16 64 17 50 6 40 17 30 16 16 30 17Z" stroke="currentColor" stroke-width="1.2" opacity=".68"/>
+      <path d="M40 17 63 40 40 63 17 40Z" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+      <path d="M40 27C42 34 46 38 53 40 46 42 42 46 40 53 38 46 34 42 27 40 34 38 38 34 40 27Z" fill="currentColor"/>
+    </svg>
+    <p class="entryTitle h" id="entryTitle"><span>السعودية</span> <span>عز وفخر</span></p>
+    <button id="entryButton" class="entryBtn" type="button" autofocus>اضغط هنا
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const entry = document.getElementById('entryGate');
+  const button = document.getElementById('entryButton');
+  if (typeof entry.showModal !== 'function') return;
+  let timer;
+  const reveal = () => {
+    if (entry.classList.contains('is-leaving')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return entry.close();
+    entry.classList.add('is-leaving');
+    timer = setTimeout(() => entry.close(), 650);
+  };
+  button.addEventListener('click', reveal);
+  entry.addEventListener('cancel', event => { event.preventDefault(); reveal(); });
+  entry.addEventListener('animationend', event => {
+    if (event.target === entry && event.animationName === 'entryLeave') entry.close();
+  });
+  entry.addEventListener('close', () => {
+    clearTimeout(timer);
+    const heading = document.querySelector(location.hash ? ':target' : '#hero h1');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({preventScroll:true});
+    }
+  });
+  entry.showModal();
+})();
+</script>
 <nav>
   <span class="brand">السعودية عز وفخر</span>
   <a href="#reg">سجلّ العز</a>
